@@ -1,4 +1,4 @@
-/// Core immutable data models for AntenatalVault.
+// Core immutable data models for AntenatalVault.
 
 class PregnancyProfile {
   const PregnancyProfile({
