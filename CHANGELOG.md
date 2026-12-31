@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [51988bf] - 2026-12-31 12:10:00 IST
+
+- **Progression**: `04164ee` --> `eadc391` --> `51988bf`
+- **Old Commit Hash**: `04164ee`
+- **New Commit Hash**: `51988bf`
+- **Timestamp (IST)**: `2026-12-31 12:10:00 IST`
+- **Commit Message**: `feat(auth): add glass Sign In/Sign Up flow, richer glass UI, and calm reveals`
+
+### Progression Summary
+Added a Supabase-ready `AuthService` (`AuthUser`, `AuthResult`, signIn, signUp, continueAsGuest, signOut) backed locally by `shared_preferences`.
+Built a matching glassmorphism `AuthScreen` at app startup with animated Sign In / Sign Up tabs, validation, show/hide password, and Guest mode.
+Deepened glass translucency/blur (`sigma: 24`) with crisper specular rim borders and added subtle `GlassReveal` entrance animations.
+Added Sign Out and account display in `VaultScreen` plus widget tests covering both the auth gate and authenticated 5-tab shell.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [04164ee] - 2026-12-31 12:02:15 IST
 
 - **Progression**: `0f59ada` --> `a41918c` --> `04164ee`
