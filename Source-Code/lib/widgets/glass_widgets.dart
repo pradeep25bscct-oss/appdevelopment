@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'cute_cat.dart';
 
 /// Full-screen ambient gradient backdrop with soft blurred light orbs
 /// so every glass card has subtle color depth behind it.
@@ -663,82 +664,51 @@ class GlassLoadingView extends StatefulWidget {
   State<GlassLoadingView> createState() => _GlassLoadingViewState();
 }
 
-class _GlassLoadingViewState extends State<GlassLoadingView>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse;
-
-  @override
-  void initState() {
-    super.initState();
-    _pulse = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
+class _GlassLoadingViewState extends State<GlassLoadingView> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: AnimatedBuilder(
-        animation: _pulse,
-        builder: (context, _) {
-          final scale = 0.94 + (_pulse.value * 0.08);
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Transform.scale(
-                scale: scale,
-                child: GlassCard(
-                  borderRadius: 34,
-                  padding: const EdgeInsets.all(22),
-                  tint: AppColors.rose.withValues(alpha: 0.20),
-                  borderColor: AppColors.glassBorder,
-                  child: const Icon(
-                    Icons.favorite_rounded,
-                    size: 44,
-                    color: AppColors.rose,
-                  ),
-                ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GlassCard(
+            borderRadius: 34,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            tint: AppColors.rose.withValues(alpha: 0.20),
+            borderColor: AppColors.glassBorder,
+            child: const WalkingCatLoader(width: 170, height: 96),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'AntenatalVault',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textPrimary,
+              letterSpacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Mochi is preparing your care schedule...',
+            style: TextStyle(
+              fontSize: 12.5,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: 148,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                minHeight: 4,
+                backgroundColor: Colors.white.withValues(alpha: 0.16),
+                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.mint),
               ),
-              const SizedBox(height: 18),
-              const Text(
-                'AntenatalVault',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary,
-                  letterSpacing: -0.3,
-                ),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'Preparing your care schedule...',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 16),
-              SizedBox(
-                width: 140,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    minHeight: 4,
-                    backgroundColor: Colors.white.withValues(alpha: 0.16),
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.mint),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -836,27 +806,29 @@ Future<void> showReminderPopupDialog(
             children: [
               Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.amber.withValues(alpha: 0.25),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Icon(
-                      Icons.notifications_active_rounded,
-                      color: AppColors.amber,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
+                  const CuteCatMascot(size: 54, showHeart: true),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const Text(
+                          'Gentle reminder from Mochi',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: AppColors.rose,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

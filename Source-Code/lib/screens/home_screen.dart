@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/pregnancy_calculator.dart';
 import '../providers/vault_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cute_cat.dart';
 import '../widgets/glass_widgets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -114,6 +115,13 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 14),
+
+          // Interactive cute kitten encouragement pop-up banner
+          GlassReveal(
+            delayMs: 70,
+            child: CatComfortBanner(motherFirstName: firstName),
           ),
           const SizedBox(height: 14),
 

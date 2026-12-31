@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cute_cat.dart';
 import '../widgets/glass_widgets.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -104,15 +105,11 @@ class _AuthScreenState extends State<AuthScreen> {
                   child: Column(
                     children: [
                       GlassCard(
-                        borderRadius: 30,
-                        padding: const EdgeInsets.all(18),
-                        tint: AppColors.rose.withValues(alpha: 0.22),
+                        borderRadius: 34,
+                        padding: const EdgeInsets.all(10),
+                        tint: AppColors.rose.withValues(alpha: 0.20),
                         borderColor: AppColors.glassBorder,
-                        child: const Icon(
-                          Icons.favorite_rounded,
-                          size: 38,
-                          color: AppColors.rose,
-                        ),
+                        child: const CuteCatMascot(size: 82, showHeart: true),
                       ),
                       const SizedBox(height: 14),
                       Text(
