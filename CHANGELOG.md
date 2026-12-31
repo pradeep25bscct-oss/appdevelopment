@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1f59c99] - 2026-12-31 12:37:30 IST
+
+- **Progression**: `f6138f8` --> `004137f` --> `1f59c99`
+- **Old Commit Hash**: `f6138f8`
+- **New Commit Hash**: `1f59c99`
+- **Timestamp (IST)**: `2026-12-31 12:37:30 IST`
+- **Commit Message**: `fix(auth): show onboarding details form strictly after account creation`
+
+### Progression Summary
+Updated `AuthScreen.onAuthenticated` to pass `isNewAccount` so Guest mode goes directly into the Home dashboard.
+Updated `app.dart` so `OnboardingScreen` (mother, blood group, husband/partner, doctor, clinic, emergency contact) opens right after **Sign Up** or first-time Supabase login without a completed profile.
+Updated `test/widget_test.dart` to test `OnboardingScreen` directly.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [f6138f8] - 2026-12-31 12:34:00 IST
 
 - **Progression**: `d28d048` --> `56ecdae` --> `f6138f8`
