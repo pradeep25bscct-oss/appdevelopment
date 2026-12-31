@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a7875e2] - 2026-12-31 12:26:00 IST
+
+- **Progression**: `a093c27` --> `3870a22` --> `a7875e2`
+- **Old Commit Hash**: `a093c27`
+- **New Commit Hash**: `a7875e2`
+- **Timestamp (IST)**: `2026-12-31 12:26:00 IST`
+- **Commit Message**: `feat(onboarding): collect mother, partner, doctor details and add reminder pop-up`
+
+### Progression Summary
+Extended Supabase `public.pregnancy_profiles` via migration `add_family_contact_fields_to_profiles` (`account_email`, `mother_phone`, `husband_name`, `husband_phone`, `onboarding_completed`).
+Updated `PregnancyProfile` and `VaultController` to save locally and upsert/pull directly from Supabase Postgres for signed-in accounts.
+Added the frosted-glass `OnboardingScreen` collecting mother, blood group, LMP, husband/partner name & phone, emergency contact, doctor, clinic, and account email.
+Added the frosted-glass `showReminderPopupDialog` shown for missed/due alerts after login, plus a Preview Reminder Pop-Up button in Alerts and updated tests.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [a093c27] - 2026-12-31 12:15:30 IST
 
 - **Progression**: `51988bf` --> `6db5311` --> `a093c27`
