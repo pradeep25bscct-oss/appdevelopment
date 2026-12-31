@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a4b1f54] - 2026-12-31 13:03:00 IST
+
+- **Progression**: `b75dc37` --> `3df2e57` --> `a4b1f54`
+- **Old Commit Hash**: `b75dc37`
+- **New Commit Hash**: `a4b1f54`
+- **Timestamp (IST)**: `2026-12-31 13:03:00 IST`
+- **Commit Message**: `chore(android): add INTERNET permission and set AntenatalVault applicationId`
+
+### Progression Summary
+Added `<uses-permission android:name="android.permission.INTERNET" />` to `AndroidManifest.xml` so release APKs can reach Supabase Auth and Postgres.
+Updated `applicationId` in `android/app/build.gradle.kts` to `com.antenatalvault.app` while keeping `android:label="AntenatalVault"`.
+Verified `pubspec.yaml`, signing config, and Gradle setup for release APK generation.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [b75dc37] - 2026-12-31 13:01:30 IST
 
 - **Progression**: `1049b77` --> `cb7c6c2` --> `b75dc37`
