@@ -352,9 +352,9 @@ class _AuthScreenState extends State<AuthScreen> {
                 const GlassReveal(
                   delayMs: 160,
                   child: GlassPill(
-                    label: 'Local Mode · Ready for Supabase Sync',
+                    label: 'Connected to Supabase Auth',
                     color: AppColors.mint,
-                    icon: Icons.cloud_outlined,
+                    icon: Icons.cloud_done_outlined,
                   ),
                 ),
               ],
