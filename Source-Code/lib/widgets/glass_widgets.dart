@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -759,6 +760,7 @@ class _GlassRevealState extends State<GlassReveal>
   late final AnimationController _controller;
   late final Animation<double> _opacity;
   late final Animation<Offset> _slide;
+  Timer? _revealTimer;
 
   @override
   void initState() {
@@ -780,7 +782,8 @@ class _GlassRevealState extends State<GlassReveal>
     if (widget.delayMs <= 0) {
       _controller.forward();
     } else {
-      Future<void>.delayed(Duration(milliseconds: widget.delayMs), () {
+      _revealTimer = Timer(Duration(milliseconds: widget.delayMs), () {
+        _revealTimer = null;
         if (mounted) _controller.forward();
       });
     }
@@ -788,6 +791,7 @@ class _GlassRevealState extends State<GlassReveal>
 
   @override
   void dispose() {
+    _revealTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
