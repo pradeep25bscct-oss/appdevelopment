@@ -37,12 +37,34 @@ void main() {
     expect(find.text('Continue as Guest'), findsOneWidget);
   });
 
+  testWidgets('New signed-in user sees Onboarding form for family & doctor details',
+      (tester) async {
+    final controller = VaultController();
+    await tester.pumpWidget(
+      AntenatalVaultApp(
+        controller: controller,
+        skipInitialAuthRestore: true,
+        initialUser: const AuthUser(
+          id: 'test_u1',
+          email: 'ananya@example.com',
+          fullName: 'Ananya Sharma',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Personalize Your Vault'), findsOneWidget);
+    expect(find.text('Mother Details'), findsOneWidget);
+    expect(find.text('Husband / Partner & Emergency'), findsOneWidget);
+    expect(find.text('Doctor & Clinic'), findsOneWidget);
+  });
+
   testWidgets('Authenticated shell renders all five glass nav tabs', (tester) async {
     final controller = VaultController();
     await tester.pumpWidget(
       AntenatalVaultApp(
         controller: controller,
         skipInitialAuthRestore: true,
+        skipOnboarding: true,
         initialUser: const AuthUser(
           id: 'test_u1',
           email: 'ananya@example.com',

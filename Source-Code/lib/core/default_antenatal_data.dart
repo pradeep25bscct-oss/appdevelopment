@@ -8,12 +8,17 @@ abstract final class DefaultAntenatalData {
     final sampleLmp =
         PregnancyCalculator.dateOnly(DateTime.now()).subtract(const Duration(days: 128));
     return PregnancyProfile(
-      motherName: 'Ananya Sharma',
+      motherName: 'Expectant Mom',
       lmpDate: sampleLmp,
-      doctorName: 'Dr. Meera Nair',
-      clinicName: 'Sunrise Women & Child Care',
-      emergencyContact: '+91 98765 43210',
+      accountEmail: '',
+      motherPhone: '',
+      husbandName: '',
+      husbandPhone: '',
+      doctorName: '',
+      clinicName: '',
+      emergencyContact: '',
       bloodGroup: 'O+',
+      onboardingCompleted: false,
     );
   }
 

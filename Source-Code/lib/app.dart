@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/pregnancy_calculator.dart';
+import 'models/antenatal_models.dart';
 import 'providers/vault_controller.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/reminders_screen.dart';
 import 'screens/tests_screen.dart';
 import 'screens/vault_screen.dart';
@@ -18,24 +21,30 @@ class AntenatalVaultApp extends StatefulWidget {
     this.authService,
     this.initialUser,
     this.skipInitialAuthRestore = false,
+    this.skipOnboarding = false,
   });
 
   final VaultController? controller;
   final AuthService? authService;
   final AuthUser? initialUser;
   final bool skipInitialAuthRestore;
+  final bool skipOnboarding;
 
   @override
   State<AntenatalVaultApp> createState() => _AntenatalVaultAppState();
 }
 
 class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
+  final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
+
   late final VaultController _controller;
   late final AuthService _authService;
   late final bool _ownsController;
 
   AuthUser? _currentUser;
   bool _authChecked = false;
+  bool _onboardingDismissed = false;
+  bool _reminderPopupShown = false;
   int _selectedIndex = 0;
 
   @override
@@ -45,6 +54,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     _controller = widget.controller ?? VaultController();
     _authService = widget.authService ?? AuthService();
     _currentUser = widget.initialUser;
+    _onboardingDismissed = widget.skipOnboarding;
 
     if (widget.skipInitialAuthRestore) {
       _authChecked = true;
@@ -58,11 +68,16 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
       if (_ownsController) _controller.load() else Future<void>.value(),
       _authService.restoreSession(),
     ]);
+    final restoredUser = results[1] as AuthUser?;
+    if (restoredUser != null && !restoredUser.isGuest) {
+      await _controller.pullProfileFromSupabase(restoredUser.id);
+    }
     if (!mounted) return;
     setState(() {
-      _currentUser = results[1] as AuthUser?;
+      _currentUser = restoredUser;
       _authChecked = true;
     });
+    _maybeScheduleReminderPopup();
   }
 
   @override
@@ -78,16 +93,50 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
   }
 
   Future<void> _handleAuthenticated(AuthUser user) async {
-    if (!user.isGuest && user.fullName.trim().isNotEmpty) {
+    if (!user.isGuest) {
+      await _controller.pullProfileFromSupabase(user.id);
       await _controller.updateProfile(
-        _controller.profile.copyWith(motherName: user.fullName.trim()),
+        _controller.profile.copyWith(
+          motherName: (_controller.profile.motherName == 'Expectant Mom' ||
+                  _controller.profile.motherName.trim().isEmpty)
+              ? user.fullName.trim()
+              : _controller.profile.motherName,
+          accountEmail: user.email,
+        ),
+        userId: user.id,
+      );
+    } else {
+      await _controller.updateProfile(
+        _controller.profile.copyWith(accountEmail: user.email),
       );
     }
+
     if (!mounted) return;
     setState(() {
       _currentUser = user;
       _selectedIndex = 0;
+      _onboardingDismissed = false;
+      _reminderPopupShown = false;
     });
+    _maybeScheduleReminderPopup();
+  }
+
+  Future<void> _handleOnboardingComplete(PregnancyProfile profile) async {
+    await _controller.updateProfile(profile, userId: _currentUser?.id);
+    if (!mounted) return;
+    setState(() {
+      _onboardingDismissed = true;
+      _selectedIndex = 0;
+    });
+    _maybeScheduleReminderPopup();
+  }
+
+  void _handleOnboardingSkip() {
+    setState(() {
+      _onboardingDismissed = true;
+      _selectedIndex = 0;
+    });
+    _maybeScheduleReminderPopup();
   }
 
   Future<void> _handleSignOut() async {
@@ -96,15 +145,64 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     setState(() {
       _currentUser = null;
       _selectedIndex = 0;
+      _onboardingDismissed = false;
+      _reminderPopupShown = false;
+    });
+  }
+
+  void _maybeScheduleReminderPopup() {
+    if (_reminderPopupShown || widget.skipInitialAuthRestore) return;
+    if (_currentUser == null) return;
+    final needsOnboarding =
+        !_controller.profile.onboardingCompleted && !_onboardingDismissed;
+    if (needsOnboarding) return;
+
+    final messages = <String>[];
+    for (final v in _controller.visits) {
+      if (PregnancyCalculator.statusForDueWeek(
+            isCompleted: v.isCompleted,
+            dueWeek: v.weekDue,
+            currentWeek: _controller.currentWeek,
+          ) ==
+          ScheduleStatus.overdue) {
+        messages.add('Missed Visit (Wk ${v.weekDue}): ${v.title}');
+      }
+    }
+    for (final t in _controller.tests) {
+      if (PregnancyCalculator.statusForDueWeek(
+            isCompleted: t.isCompleted,
+            dueWeek: t.weekDue,
+            currentWeek: _controller.currentWeek,
+          ) ==
+          ScheduleStatus.overdue) {
+        messages.add('Pending Test (Wk ${t.weekDue}): ${t.title}');
+      }
+    }
+    if (messages.isEmpty) return;
+
+    _reminderPopupShown = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _navKey.currentContext;
+      if (ctx == null) return;
+      showReminderPopupDialog(
+        ctx,
+        title: 'Upcoming & Missed Reminders',
+        messages: messages,
+        onViewAlerts: () => _navigate(3),
+      );
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final isReady = _authChecked && (_controller.isLoaded || widget.controller != null);
+    final isReady =
+        _authChecked && (_controller.isLoaded || widget.controller != null);
     final isSignedIn = _currentUser != null;
+    final needsOnboarding =
+        isSignedIn && !_controller.profile.onboardingCompleted && !_onboardingDismissed;
 
     return MaterialApp(
+      navigatorKey: _navKey,
       title: 'AntenatalVault',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
@@ -137,6 +235,19 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
                 onAuthenticated: _handleAuthenticated,
               ),
             );
+          } else if (needsOnboarding) {
+            activeChild = KeyedSubtree(
+              key: const ValueKey<String>('onboarding'),
+              child: OnboardingScreen(
+                initialProfile: _controller.profile.copyWith(
+                  accountEmail: _controller.profile.accountEmail.isEmpty
+                      ? (_currentUser?.email ?? '')
+                      : _controller.profile.accountEmail,
+                ),
+                onComplete: _handleOnboardingComplete,
+                onSkip: _handleOnboardingSkip,
+              ),
+            );
           } else {
             activeChild = KeyedSubtree(
               key: ValueKey<int>(_selectedIndex),
@@ -164,7 +275,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
                 },
                 child: activeChild,
               ),
-              bottomNavigationBar: isReady && isSignedIn
+              bottomNavigationBar: isReady && isSignedIn && !needsOnboarding
                   ? GlassBottomBar(
                       selectedIndex: _selectedIndex,
                       onSelected: _navigate,

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/default_antenatal_data.dart';
 import '../core/pregnancy_calculator.dart';
+import '../core/supabase_config.dart';
 import '../models/antenatal_models.dart';
 import '../services/vault_storage.dart';
 
@@ -117,16 +119,81 @@ class VaultController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updateProfile(PregnancyProfile updated) async {
+  Future<void> updateProfile(PregnancyProfile updated, {String? userId}) async {
     _profile = updated;
     notifyListeners();
     await _storage.saveProfile(_profile);
+    await _syncProfileToSupabase(_profile, userId: userId);
+  }
+
+  Future<void> _syncProfileToSupabase(
+    PregnancyProfile profile, {
+    String? userId,
+  }) async {
+    if (!SupabaseConfig.isInitialized) return;
+    final uid = userId ?? Supabase.instance.client.auth.currentUser?.id;
+    if (uid == null || uid.isEmpty || uid == 'guest_local') return;
+    try {
+      final lmp = profile.lmpDate;
+      final lmpIso =
+          '${lmp.year.toString().padLeft(4, '0')}-${lmp.month.toString().padLeft(2, '0')}-${lmp.day.toString().padLeft(2, '0')}';
+      await Supabase.instance.client.from('pregnancy_profiles').upsert({
+        'user_id': uid,
+        'mother_name': profile.motherName,
+        'lmp_date': lmpIso,
+        'account_email': profile.accountEmail,
+        'mother_phone': profile.motherPhone,
+        'husband_name': profile.husbandName,
+        'husband_phone': profile.husbandPhone,
+        'doctor_name': profile.doctorName,
+        'clinic_name': profile.clinicName,
+        'emergency_contact': profile.emergencyContact,
+        'blood_group': profile.bloodGroup,
+        'onboarding_completed': profile.onboardingCompleted,
+        'updated_at': DateTime.now().toIso8601String(),
+      });
+    } catch (_) {
+      // Keep local save successful even if network/Supabase is temporarily offline.
+    }
+  }
+
+  Future<void> pullProfileFromSupabase(String userId) async {
+    if (!SupabaseConfig.isInitialized || userId == 'guest_local') return;
+    try {
+      final row = await Supabase.instance.client
+          .from('pregnancy_profiles')
+          .select()
+          .eq('user_id', userId)
+          .maybeSingle();
+      if (row == null) return;
+      _profile = _profile.copyWith(
+        motherName: (row['mother_name'] as String?) ?? _profile.motherName,
+        lmpDate: DateTime.tryParse((row['lmp_date'] as String?) ?? '') ??
+            _profile.lmpDate,
+        accountEmail: (row['account_email'] as String?) ?? _profile.accountEmail,
+        motherPhone: (row['mother_phone'] as String?) ?? _profile.motherPhone,
+        husbandName: (row['husband_name'] as String?) ?? _profile.husbandName,
+        husbandPhone: (row['husband_phone'] as String?) ?? _profile.husbandPhone,
+        doctorName: (row['doctor_name'] as String?) ?? _profile.doctorName,
+        clinicName: (row['clinic_name'] as String?) ?? _profile.clinicName,
+        emergencyContact:
+            (row['emergency_contact'] as String?) ?? _profile.emergencyContact,
+        bloodGroup: (row['blood_group'] as String?) ?? _profile.bloodGroup,
+        onboardingCompleted:
+            (row['onboarding_completed'] as bool?) ?? _profile.onboardingCompleted,
+      );
+      notifyListeners();
+      await _storage.saveProfile(_profile);
+    } catch (_) {
+      // Fallback cleanly to locally stored profile.
+    }
   }
 
   Future<void> updateLmpDate(DateTime newLmp) async {
     _profile = _profile.copyWith(lmpDate: PregnancyCalculator.dateOnly(newLmp));
     notifyListeners();
     await _storage.saveProfile(_profile);
+    await _syncProfileToSupabase(_profile);
   }
 
   Future<void> toggleVisit(String id) async {

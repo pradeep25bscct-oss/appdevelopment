@@ -393,11 +393,37 @@ class VaultScreen extends StatelessWidget {
               children: [
                 _InfoRow(Icons.person_outline_rounded, 'Mother', profile.motherName),
                 const SizedBox(height: 8),
+                _InfoRow(
+                  Icons.phone_outlined,
+                  'Mother Phone',
+                  profile.motherPhone.isEmpty ? 'Tap Edit to add' : profile.motherPhone,
+                ),
+                const SizedBox(height: 8),
                 _InfoRow(Icons.bloodtype_outlined, 'Blood Group', profile.bloodGroup),
                 const SizedBox(height: 8),
-                _InfoRow(Icons.local_hospital_outlined, 'Doctor', profile.doctorName),
+                _InfoRow(
+                  Icons.family_restroom_rounded,
+                  'Husband',
+                  profile.husbandName.isEmpty ? 'Tap Edit to add' : profile.husbandName,
+                ),
                 const SizedBox(height: 8),
-                _InfoRow(Icons.apartment_rounded, 'Clinic', profile.clinicName),
+                _InfoRow(
+                  Icons.call_outlined,
+                  'Husband Phone',
+                  profile.husbandPhone.isEmpty ? 'Tap Edit to add' : profile.husbandPhone,
+                ),
+                const SizedBox(height: 8),
+                _InfoRow(
+                  Icons.local_hospital_outlined,
+                  'Doctor',
+                  profile.doctorName.isEmpty ? 'Tap Edit to add' : profile.doctorName,
+                ),
+                const SizedBox(height: 8),
+                _InfoRow(
+                  Icons.apartment_rounded,
+                  'Clinic',
+                  profile.clinicName.isEmpty ? 'Tap Edit to add' : profile.clinicName,
+                ),
                 const SizedBox(height: 8),
                 _InfoRow(
                   Icons.phone_in_talk_outlined,
@@ -409,6 +435,9 @@ class VaultScreen extends StatelessWidget {
                 if (userEmail != null && userEmail!.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   _InfoRow(Icons.mail_outline_rounded, 'Account', userEmail!),
+                ] else if (profile.accountEmail.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _InfoRow(Icons.mail_outline_rounded, 'Account', profile.accountEmail),
                 ],
                 if (onSignOut != null) ...[
                   const SizedBox(height: 14),
@@ -881,6 +910,12 @@ class VaultScreen extends StatelessWidget {
   Future<void> _showEditProfileSheet(BuildContext context) async {
     final p = controller.profile;
     final nameCtrl = TextEditingController(text: p.motherName);
+    final emailCtrl = TextEditingController(
+      text: p.accountEmail.isEmpty ? (userEmail ?? '') : p.accountEmail,
+    );
+    final motherPhoneCtrl = TextEditingController(text: p.motherPhone);
+    final husbandNameCtrl = TextEditingController(text: p.husbandName);
+    final husbandPhoneCtrl = TextEditingController(text: p.husbandPhone);
     final bloodCtrl = TextEditingController(text: p.bloodGroup);
     final docCtrl = TextEditingController(text: p.doctorName);
     final clinicCtrl = TextEditingController(text: p.clinicName);
@@ -910,8 +945,31 @@ class VaultScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 TextField(
+                  controller: emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(labelText: 'Account Email'),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: motherPhoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'Mother Phone Number'),
+                ),
+                const SizedBox(height: 10),
+                TextField(
                   controller: bloodCtrl,
                   decoration: const InputDecoration(labelText: 'Blood Group'),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: husbandNameCtrl,
+                  decoration: const InputDecoration(labelText: 'Husband / Partner Name'),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: husbandPhoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'Husband / Partner Phone'),
                 ),
                 const SizedBox(height: 10),
                 TextField(
@@ -939,10 +997,15 @@ class VaultScreen extends StatelessWidget {
                           motherName: nameCtrl.text.trim().isEmpty
                               ? p.motherName
                               : nameCtrl.text.trim(),
+                          accountEmail: emailCtrl.text.trim(),
+                          motherPhone: motherPhoneCtrl.text.trim(),
+                          husbandName: husbandNameCtrl.text.trim(),
+                          husbandPhone: husbandPhoneCtrl.text.trim(),
                           bloodGroup: bloodCtrl.text.trim(),
                           doctorName: docCtrl.text.trim(),
                           clinicName: clinicCtrl.text.trim(),
                           emergencyContact: phoneCtrl.text.trim(),
+                          onboardingCompleted: true,
                         ),
                       );
                       Navigator.pop(ctx);

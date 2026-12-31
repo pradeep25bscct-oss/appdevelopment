@@ -115,6 +115,37 @@ class RemindersScreen extends StatelessWidget {
             ),
           ),
 
+          // Preview Pop-Up Alert Button
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () {
+                  final msgs = reminders
+                      .where((r) => !r.isDone)
+                      .take(4)
+                      .map((r) => '${r.title} (${r.timeLabel})')
+                      .toList();
+                  showReminderPopupDialog(
+                    context,
+                    title: 'AntenatalVault Reminder',
+                    messages: msgs.isEmpty
+                        ? ['All reminders are completed! Great job staying on track.']
+                        : msgs,
+                    onViewAlerts: () {},
+                  );
+                },
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.amber,
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                label: const Text('Preview Reminder Pop-Up'),
+              ),
+            ),
+          ),
+
           Expanded(
             child: reminders.isEmpty
                 ? const Center(

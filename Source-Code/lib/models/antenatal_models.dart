@@ -4,44 +4,69 @@ class PregnancyProfile {
   const PregnancyProfile({
     required this.motherName,
     required this.lmpDate,
-    this.doctorName = 'Dr. Meera Nair',
-    this.clinicName = 'Sunrise Maternal Care',
+    this.accountEmail = '',
+    this.motherPhone = '',
+    this.husbandName = '',
+    this.husbandPhone = '',
+    this.doctorName = '',
+    this.clinicName = '',
     this.emergencyContact = '',
     this.bloodGroup = 'O+',
+    this.onboardingCompleted = false,
   });
 
   final String motherName;
   final DateTime lmpDate;
+  final String accountEmail;
+  final String motherPhone;
+  final String husbandName;
+  final String husbandPhone;
   final String doctorName;
   final String clinicName;
   final String emergencyContact;
   final String bloodGroup;
+  final bool onboardingCompleted;
 
   PregnancyProfile copyWith({
     String? motherName,
     DateTime? lmpDate,
+    String? accountEmail,
+    String? motherPhone,
+    String? husbandName,
+    String? husbandPhone,
     String? doctorName,
     String? clinicName,
     String? emergencyContact,
     String? bloodGroup,
+    bool? onboardingCompleted,
   }) {
     return PregnancyProfile(
       motherName: motherName ?? this.motherName,
       lmpDate: lmpDate ?? this.lmpDate,
+      accountEmail: accountEmail ?? this.accountEmail,
+      motherPhone: motherPhone ?? this.motherPhone,
+      husbandName: husbandName ?? this.husbandName,
+      husbandPhone: husbandPhone ?? this.husbandPhone,
       doctorName: doctorName ?? this.doctorName,
       clinicName: clinicName ?? this.clinicName,
       emergencyContact: emergencyContact ?? this.emergencyContact,
       bloodGroup: bloodGroup ?? this.bloodGroup,
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
     );
   }
 
   Map<String, dynamic> toJson() => {
         'motherName': motherName,
         'lmpDate': lmpDate.toIso8601String(),
+        'accountEmail': accountEmail,
+        'motherPhone': motherPhone,
+        'husbandName': husbandName,
+        'husbandPhone': husbandPhone,
         'doctorName': doctorName,
         'clinicName': clinicName,
         'emergencyContact': emergencyContact,
         'bloodGroup': bloodGroup,
+        'onboardingCompleted': onboardingCompleted,
       };
 
   factory PregnancyProfile.fromJson(Map<String, dynamic> json) {
@@ -49,10 +74,15 @@ class PregnancyProfile {
       motherName: (json['motherName'] as String?) ?? 'Expectant Mom',
       lmpDate: DateTime.tryParse((json['lmpDate'] as String?) ?? '') ??
           DateTime.now().subtract(const Duration(days: 126)),
+      accountEmail: (json['accountEmail'] as String?) ?? '',
+      motherPhone: (json['motherPhone'] as String?) ?? '',
+      husbandName: (json['husbandName'] as String?) ?? '',
+      husbandPhone: (json['husbandPhone'] as String?) ?? '',
       doctorName: (json['doctorName'] as String?) ?? '',
       clinicName: (json['clinicName'] as String?) ?? '',
       emergencyContact: (json['emergencyContact'] as String?) ?? '',
-      bloodGroup: (json['bloodGroup'] as String?) ?? 'Unknown',
+      bloodGroup: (json['bloodGroup'] as String?) ?? 'O+',
+      onboardingCompleted: (json['onboardingCompleted'] as bool?) ?? false,
     );
   }
 }
