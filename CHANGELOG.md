@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c3a6c53] - 2026-12-31 13:06:00 IST
+
+- **Progression**: `a4b1f54` --> `2c40125` --> `c3a6c53`
+- **Old Commit Hash**: `a4b1f54`
+- **New Commit Hash**: `c3a6c53`
+- **Timestamp (IST)**: `2026-12-31 13:06:00 IST`
+- **Commit Message**: `fix(tests): fix RadialGradient, use publishableKey, and update animation tests`
+
+### Progression Summary
+Fixed `RadialGradient` parameter error in `lib/widgets/baby_growth_widget.dart` by switching to `LinearGradient`.
+Replaced deprecated `anonKey:` with `publishableKey:` in `lib/main.dart` for zero analyzer issues.
+Updated `test/widget_test.dart` to use `pump(Duration)` for continuous cat/baby animations and `scrollUntilVisible` for the `OnboardingScreen` list.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [a4b1f54] - 2026-12-31 13:03:00 IST
 
 - **Progression**: `b75dc37` --> `3df2e57` --> `a4b1f54`
