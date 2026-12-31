@@ -7,6 +7,7 @@ import 'package:rainwater_calculator/providers/vault_controller.dart';
 import 'package:rainwater_calculator/screens/onboarding_screen.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
 import 'package:rainwater_calculator/theme/app_theme.dart';
+import 'package:rainwater_calculator/widgets/glass_widgets.dart';
 
 void main() {
   test('PregnancyCalculator computes EDD and trimesters accurately', () {
@@ -65,6 +66,15 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Doctor & Clinic'), findsOneWidget);
+  });
+
+  testWidgets('Glass reveal cancels its delay when disposed', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: GlassReveal(delayMs: 150, child: SizedBox.shrink()),
+      ),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('Authenticated shell renders all five glass nav tabs', (tester) async {
