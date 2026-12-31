@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for Supabase Auth and Postgres cloud sync in release APKs -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:label="AntenatalVault"
         android:name="${applicationName}"
