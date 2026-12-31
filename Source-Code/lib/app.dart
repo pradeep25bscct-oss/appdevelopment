@@ -150,6 +150,19 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     });
   }
 
+  Future<void> _handleDeleteAccount() async {
+    final uid = _currentUser?.id;
+    await _controller.deleteAllUserData(userId: uid);
+    await _authService.signOut();
+    if (!mounted) return;
+    setState(() {
+      _currentUser = null;
+      _selectedIndex = 0;
+      _onboardingDismissed = false;
+      _reminderPopupShown = false;
+    });
+  }
+
   void _maybeScheduleReminderPopup() {
     if (_reminderPopupShown || widget.skipInitialAuthRestore) return;
     if (_currentUser == null) return;
@@ -218,6 +231,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
               controller: _controller,
               userEmail: _currentUser?.email,
               onSignOut: _handleSignOut,
+              onDeleteAccount: _handleDeleteAccount,
             ),
           ];
 

@@ -13,11 +13,13 @@ class VaultScreen extends StatelessWidget {
     required this.controller,
     this.userEmail,
     this.onSignOut,
+    this.onDeleteAccount,
   });
 
   final VaultController controller;
   final String? userEmail;
   final VoidCallback? onSignOut;
+  final VoidCallback? onDeleteAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -439,25 +441,92 @@ class VaultScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   _InfoRow(Icons.mail_outline_rounded, 'Account', profile.accountEmail),
                 ],
-                if (onSignOut != null) ...[
+                if (onSignOut != null || onDeleteAccount != null) ...[
+                  const SizedBox(height: 16),
+                  const Divider(color: AppColors.glassBorderSoft, height: 1),
                   const SizedBox(height: 14),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: onSignOut,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.coral,
-                        side: BorderSide(
-                          color: AppColors.coral.withValues(alpha: 0.55),
+                  if (onSignOut != null)
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final confirmed = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text('Log out?'),
+                              content: const Text(
+                                'You can sign back in anytime to continue tracking your visits and tests.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: const Text('Cancel'),
+                                ),
+                                FilledButton(
+                                  onPressed: () => Navigator.pop(ctx, true),
+                                  child: const Text('Log Out'),
+                                ),
+                              ],
+                            ),
+                          );
+                          if (confirmed == true) onSignOut!();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.textPrimary,
+                          side: const BorderSide(color: AppColors.glassBorder),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
+                        icon: const Icon(Icons.logout_rounded, size: 18),
+                        label: const Text('Log Out'),
                       ),
-                      icon: const Icon(Icons.logout_rounded, size: 18),
-                      label: const Text('Sign Out'),
                     ),
-                  ),
+                  if (onDeleteAccount != null) ...[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final confirmed = await showDialog<bool>(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text('Delete account & all data?'),
+                              content: const Text(
+                                'Congratulations on your baby! If you are ready to close this vault, this will permanently delete your profile, visits, tests, reminders, vitals, supplements, hospital bag, and kick logs from this device and Supabase.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: const Text('Keep Data'),
+                                ),
+                                FilledButton(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: AppColors.coral,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                  onPressed: () => Navigator.pop(ctx, true),
+                                  child: const Text('Delete Everything'),
+                                ),
+                              ],
+                            ),
+                          );
+                          if (confirmed == true) onDeleteAccount!();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.coral,
+                          side: BorderSide(
+                            color: AppColors.coral.withValues(alpha: 0.65),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        icon: const Icon(Icons.delete_forever_outlined, size: 19),
+                        label: const Text('Delete Account & Data'),
+                      ),
+                    ),
+                  ],
                 ],
               ],
             ),

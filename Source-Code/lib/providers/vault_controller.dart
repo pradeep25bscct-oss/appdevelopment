@@ -574,4 +574,47 @@ class VaultController extends ChangeNotifier {
     await _storage.saveBagItems(_bagItems);
     await _storage.saveTodayKickCount(0);
   }
+
+  /// Permanently deletes all pregnancy records for this user (local + Supabase),
+  /// designed for privacy and convenience after the baby's birth.
+  Future<void> deleteAllUserData({String? userId}) async {
+    if (SupabaseConfig.isInitialized) {
+      final uid = userId ?? Supabase.instance.client.auth.currentUser?.id;
+      if (uid != null && uid.isNotEmpty && uid != 'guest_local') {
+        const tables = [
+          'antenatal_visits',
+          'antenatal_tests',
+          'vault_reminders',
+          'vital_logs',
+          'supplements',
+          'hospital_bag_items',
+          'kick_logs',
+          'pregnancy_profiles',
+        ];
+        for (final table in tables) {
+          try {
+            await Supabase.instance.client
+                .from(table)
+                .delete()
+                .eq('user_id', uid);
+          } catch (_) {
+            // Continue deleting remaining tables even if one fails.
+          }
+        }
+      }
+    }
+
+    await _storage.clearAllLocalData();
+
+    _profile = DefaultAntenatalData.defaultProfile();
+    _visits = List<AntenatalVisit>.from(DefaultAntenatalData.defaultVisits());
+    _tests = List<AntenatalTest>.from(DefaultAntenatalData.defaultTests());
+    _reminders = DefaultAntenatalData.defaultReminders(_profile.lmpDate);
+    _vitals = DefaultAntenatalData.defaultVitals(_profile.lmpDate);
+    _supplements =
+        List<SupplementItem>.from(DefaultAntenatalData.defaultSupplements());
+    _bagItems = List<BagItem>.from(DefaultAntenatalData.defaultBagItems());
+    _todayKicks = 0;
+    notifyListeners();
+  }
 }

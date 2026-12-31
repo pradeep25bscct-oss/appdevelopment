@@ -193,6 +193,20 @@ class VaultStorage {
     );
   }
 
+  Future<void> clearAllLocalData() async {
+    final prefs = await _instance();
+    await prefs.remove(_kProfile);
+    await prefs.remove(_kVisits);
+    await prefs.remove(_kTests);
+    await prefs.remove(_kReminders);
+    await prefs.remove(_kVitals);
+    await prefs.remove(_kKickCount);
+    await prefs.remove(_kKickDate);
+    await prefs.remove(_kSupplements);
+    await prefs.remove(_kSupplementsDate);
+    await prefs.remove(_kBagItems);
+  }
+
   String _todayKey() {
     final now = DateTime.now();
     return '${now.year}-${now.month}-${now.day}';
