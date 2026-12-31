@@ -1,8 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/core/default_antenatal_data.dart';
 import 'package:rainwater_calculator/core/pregnancy_calculator.dart';
 import 'package:rainwater_calculator/providers/vault_controller.dart';
+import 'package:rainwater_calculator/screens/onboarding_screen.dart';
 import 'package:rainwater_calculator/services/auth_service.dart';
+import 'package:rainwater_calculator/theme/app_theme.dart';
 
 void main() {
   test('PregnancyCalculator computes EDD and trimesters accurately', () {
@@ -37,17 +41,17 @@ void main() {
     expect(find.text('Continue as Guest'), findsOneWidget);
   });
 
-  testWidgets('New signed-in user sees Onboarding form for family & doctor details',
+  testWidgets('Onboarding form asks for family & doctor details after sign up',
       (tester) async {
-    final controller = VaultController();
     await tester.pumpWidget(
-      AntenatalVaultApp(
-        controller: controller,
-        skipInitialAuthRestore: true,
-        initialUser: const AuthUser(
-          id: 'test_u1',
-          email: 'ananya@example.com',
-          fullName: 'Ananya Sharma',
+      MaterialApp(
+        theme: AppTheme.theme,
+        home: Scaffold(
+          body: OnboardingScreen(
+            initialProfile: DefaultAntenatalData.defaultProfile(),
+            onComplete: (_) {},
+            onSkip: () {},
+          ),
         ),
       ),
     );

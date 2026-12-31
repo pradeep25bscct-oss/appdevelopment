@@ -13,7 +13,7 @@ class AuthScreen extends StatefulWidget {
   });
 
   final AuthService authService;
-  final ValueChanged<AuthUser> onAuthenticated;
+  final void Function(AuthUser user, {required bool isNewAccount}) onAuthenticated;
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -69,7 +69,7 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (!mounted) return;
     if (result.isSuccess && result.user != null) {
-      widget.onAuthenticated(result.user!);
+      widget.onAuthenticated(result.user!, isNewAccount: _isSignUp);
     } else {
       setState(() {
         _error = result.error ?? 'Authentication failed. Please try again.';
@@ -85,7 +85,7 @@ class _AuthScreenState extends State<AuthScreen> {
     });
     final user = await widget.authService.continueAsGuest();
     if (!mounted) return;
-    widget.onAuthenticated(user);
+    widget.onAuthenticated(user, isNewAccount: false);
   }
 
   @override

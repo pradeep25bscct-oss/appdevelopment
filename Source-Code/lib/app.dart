@@ -43,7 +43,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
 
   AuthUser? _currentUser;
   bool _authChecked = false;
-  bool _onboardingDismissed = false;
+  bool _needsOnboardingAfterSignUp = false;
   bool _reminderPopupShown = false;
   int _selectedIndex = 0;
 
@@ -54,7 +54,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     _controller = widget.controller ?? VaultController();
     _authService = widget.authService ?? AuthService();
     _currentUser = widget.initialUser;
-    _onboardingDismissed = widget.skipOnboarding;
+    _needsOnboardingAfterSignUp = false;
 
     if (widget.skipInitialAuthRestore) {
       _authChecked = true;
@@ -92,7 +92,10 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     setState(() => _selectedIndex = index.clamp(0, 4));
   }
 
-  Future<void> _handleAuthenticated(AuthUser user) async {
+  Future<void> _handleAuthenticated(
+    AuthUser user, {
+    required bool isNewAccount,
+  }) async {
     if (!user.isGuest) {
       await _controller.pullProfileFromSupabase(user.id);
       await _controller.updateProfile(
@@ -115,7 +118,8 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     setState(() {
       _currentUser = user;
       _selectedIndex = 0;
-      _onboardingDismissed = false;
+      _needsOnboardingAfterSignUp = isNewAccount ||
+          (!user.isGuest && !_controller.profile.onboardingCompleted);
       _reminderPopupShown = false;
     });
     _maybeScheduleReminderPopup();
@@ -125,7 +129,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     await _controller.updateProfile(profile, userId: _currentUser?.id);
     if (!mounted) return;
     setState(() {
-      _onboardingDismissed = true;
+      _needsOnboardingAfterSignUp = false;
       _selectedIndex = 0;
     });
     _maybeScheduleReminderPopup();
@@ -133,7 +137,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
 
   void _handleOnboardingSkip() {
     setState(() {
-      _onboardingDismissed = true;
+      _needsOnboardingAfterSignUp = false;
       _selectedIndex = 0;
     });
     _maybeScheduleReminderPopup();
@@ -145,7 +149,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     setState(() {
       _currentUser = null;
       _selectedIndex = 0;
-      _onboardingDismissed = false;
+      _needsOnboardingAfterSignUp = false;
       _reminderPopupShown = false;
     });
   }
@@ -158,17 +162,14 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     setState(() {
       _currentUser = null;
       _selectedIndex = 0;
-      _onboardingDismissed = false;
+      _needsOnboardingAfterSignUp = false;
       _reminderPopupShown = false;
     });
   }
 
   void _maybeScheduleReminderPopup() {
     if (_reminderPopupShown || widget.skipInitialAuthRestore) return;
-    if (_currentUser == null) return;
-    final needsOnboarding =
-        !_controller.profile.onboardingCompleted && !_onboardingDismissed;
-    if (needsOnboarding) return;
+    if (_currentUser == null || _needsOnboardingAfterSignUp) return;
 
     final messages = <String>[];
     for (final v in _controller.visits) {
@@ -211,8 +212,7 @@ class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
     final isReady =
         _authChecked && (_controller.isLoaded || widget.controller != null);
     final isSignedIn = _currentUser != null;
-    final needsOnboarding =
-        isSignedIn && !_controller.profile.onboardingCompleted && !_onboardingDismissed;
+    final needsOnboarding = isSignedIn && _needsOnboardingAfterSignUp;
 
     return MaterialApp(
       navigatorKey: _navKey,
