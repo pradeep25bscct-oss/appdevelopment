@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rainwater_calculator/app.dart';
 import 'package:rainwater_calculator/core/pregnancy_calculator.dart';
 import 'package:rainwater_calculator/providers/vault_controller.dart';
+import 'package:rainwater_calculator/services/auth_service.dart';
 
 void main() {
   test('PregnancyCalculator computes EDD and trimesters accurately', () {
@@ -21,9 +22,35 @@ void main() {
     );
   });
 
-  testWidgets('AntenatalVault shell renders all five glass nav tabs', (tester) async {
+  testWidgets('AntenatalVault starts on glass Sign In / Sign Up screen', (tester) async {
     final controller = VaultController();
-    await tester.pumpWidget(AntenatalVaultApp(controller: controller));
+    await tester.pumpWidget(
+      AntenatalVaultApp(
+        controller: controller,
+        skipInitialAuthRestore: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('AntenatalVault'), findsOneWidget);
+    expect(find.text('Sign In'), findsWidgets);
+    expect(find.text('Sign Up'), findsOneWidget);
+    expect(find.text('Continue as Guest'), findsOneWidget);
+  });
+
+  testWidgets('Authenticated shell renders all five glass nav tabs', (tester) async {
+    final controller = VaultController();
+    await tester.pumpWidget(
+      AntenatalVaultApp(
+        controller: controller,
+        skipInitialAuthRestore: true,
+        initialUser: const AuthUser(
+          id: 'test_u1',
+          email: 'ananya@example.com',
+          fullName: 'Ananya Sharma',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('AntenatalVault'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Visits'), findsOneWidget);

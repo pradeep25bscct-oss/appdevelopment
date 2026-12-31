@@ -22,12 +22,12 @@ abstract final class AppColors {
   static const coral = Color(0xFFF28C96);
   static const lavender = Color(0xFFC5B8F3);
 
-  // Glass surface tokens (enhanced frosted translucency & crisp highlight edge)
-  static const glassFill = Color(0x2BFFFFFF);
-  static const glassFillStrong = Color(0x38FFFFFF);
-  static const glassFillSubtle = Color(0x1CFFFFFF);
-  static const glassBorder = Color(0x52FFFFFF);
-  static const glassBorderSoft = Color(0x34FFFFFF);
+  // Glass surface tokens (deep frosted glass with crisp specular rim)
+  static const glassFill = Color(0x30FFFFFF);
+  static const glassFillStrong = Color(0x3DFFFFFF);
+  static const glassFillSubtle = Color(0x20FFFFFF);
+  static const glassBorder = Color(0x5EFFFFFF);
+  static const glassBorderSoft = Color(0x3BFFFFFF);
 
   // High-contrast readable text on mid-tone glass
   static const textPrimary = Color(0xFFF9F7FA);

@@ -101,7 +101,7 @@ class GlassCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.margin,
     this.borderRadius = 22,
-    this.blur = 20,
+    this.blur = 24,
     this.tint,
     this.borderColor,
     this.onTap,
@@ -739,6 +739,73 @@ class _GlassLoadingViewState extends State<GlassLoadingView>
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Calm, tasteful staggered entrance animation (gentle fade + slight slide).
+class GlassReveal extends StatefulWidget {
+  const GlassReveal({
+    super.key,
+    required this.child,
+    this.delayMs = 0,
+    this.durationMs = 380,
+  });
+
+  final Widget child;
+  final int delayMs;
+  final int durationMs;
+
+  @override
+  State<GlassReveal> createState() => _GlassRevealState();
+}
+
+class _GlassRevealState extends State<GlassReveal>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+  late final Animation<Offset> _slide;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: widget.durationMs),
+    );
+    final curved = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
+    _opacity = curved;
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.04),
+      end: Offset.zero,
+    ).animate(curved);
+
+    if (widget.delayMs <= 0) {
+      _controller.forward();
+    } else {
+      Future<void>.delayed(Duration(milliseconds: widget.delayMs), () {
+        if (mounted) _controller.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _opacity,
+      child: SlideTransition(
+        position: _slide,
+        child: widget.child,
       ),
     );
   }

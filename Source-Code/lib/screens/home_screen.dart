@@ -60,56 +60,59 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 18),
 
           // Hero Glass Pregnancy Progress Card
-          GlassCard(
-            padding: const EdgeInsets.all(20),
-            borderRadius: 26,
-            tint: const Color(0x2EFFFFFF),
-            child: Row(
-              children: [
-                GlassProgressRing(
-                  progress: controller.progress,
-                  week: controller.currentWeek,
-                  daysExtra: controller.extraDays,
-                  size: 108,
-                ),
-                const SizedBox(width: 18),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      GlassPill(
-                        label: PregnancyCalculator.trimesterLabel(
-                          controller.trimester,
-                        ),
-                        color: AppColors.mint,
-                        icon: Icons.spa_rounded,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        '${controller.daysRemaining} days to go',
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'EDD: ${PregnancyCalculator.formatDate(controller.dueDate)}',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Baby is about the size of a ${milestone.sizeLabel} (${milestone.lengthCm})',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.amber,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      ),
-                    ],
+          GlassReveal(
+            delayMs: 30,
+            child: GlassCard(
+              padding: const EdgeInsets.all(20),
+              borderRadius: 26,
+              tint: const Color(0x32FFFFFF),
+              child: Row(
+                children: [
+                  GlassProgressRing(
+                    progress: controller.progress,
+                    week: controller.currentWeek,
+                    daysExtra: controller.extraDays,
+                    size: 108,
                   ),
-                ),
-              ],
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        GlassPill(
+                          label: PregnancyCalculator.trimesterLabel(
+                            controller.trimester,
+                          ),
+                          color: AppColors.mint,
+                          icon: Icons.spa_rounded,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          '${controller.daysRemaining} days to go',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'EDD: ${PregnancyCalculator.formatDate(controller.dueDate)}',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Baby is about the size of a ${milestone.sizeLabel} (${milestone.lengthCm})',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: AppColors.amber,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 14),

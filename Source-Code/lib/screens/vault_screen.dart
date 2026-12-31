@@ -8,9 +8,16 @@ import '../theme/app_theme.dart';
 import '../widgets/glass_widgets.dart';
 
 class VaultScreen extends StatelessWidget {
-  const VaultScreen({super.key, required this.controller});
+  const VaultScreen({
+    super.key,
+    required this.controller,
+    this.userEmail,
+    this.onSignOut,
+  });
 
   final VaultController controller;
+  final String? userEmail;
+  final VoidCallback? onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -399,6 +406,30 @@ class VaultScreen extends StatelessWidget {
                       ? 'Tap Edit to add'
                       : profile.emergencyContact,
                 ),
+                if (userEmail != null && userEmail!.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _InfoRow(Icons.mail_outline_rounded, 'Account', userEmail!),
+                ],
+                if (onSignOut != null) ...[
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: onSignOut,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.coral,
+                        side: BorderSide(
+                          color: AppColors.coral.withValues(alpha: 0.55),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      icon: const Icon(Icons.logout_rounded, size: 18),
+                      label: const Text('Sign Out'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
