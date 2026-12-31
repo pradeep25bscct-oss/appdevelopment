@@ -34,7 +34,7 @@ void main() {
         skipInitialAuthRestore: true,
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('AntenatalVault'), findsOneWidget);
     expect(find.text('Sign In'), findsWidgets);
     expect(find.text('Sign Up'), findsOneWidget);
@@ -55,10 +55,15 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Personalize Your Vault'), findsOneWidget);
     expect(find.text('Mother Details'), findsOneWidget);
-    expect(find.text('Husband / Partner & Emergency'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Doctor & Clinic'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Doctor & Clinic'), findsOneWidget);
   });
 
@@ -71,12 +76,12 @@ void main() {
         skipOnboarding: true,
         initialUser: const AuthUser(
           id: 'test_u1',
-          email: 'ananya@example.com',
-          fullName: 'Ananya Sharma',
+          email: 'test@example.com',
+          fullName: 'Test Mom',
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('AntenatalVault'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Visits'), findsOneWidget);

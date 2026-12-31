@@ -137,7 +137,7 @@ class _BabyGrowthPainter extends CustomPainter {
       Offset(cx, cy),
       orbR,
       Paint()
-        ..shader = RadialGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
