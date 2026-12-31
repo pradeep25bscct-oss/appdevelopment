@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a8e76b5] - 2026-12-31 13:08:00 IST
+
+- **Progression**: `c3a6c53` --> `ed1a8d8` --> `a8e76b5`
+- **Old Commit Hash**: `c3a6c53`
+- **New Commit Hash**: `a8e76b5`
+- **Timestamp (IST)**: `2026-12-31 13:08:00 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build downloadable release APK`
+
+### Progression Summary
+Added `.github/workflows/build-apk.yml` so GitHub Actions builds the release APK in the cloud automatically on every push to `Source-Code/`.
+Runs `flutter pub get`, `flutter analyze`, `flutter test`, and `flutter build apk --release` on Ubuntu with Java 17 and Flutter stable.
+Uploads the compiled APK as the downloadable `AntenatalVault-1.0.0-apk` artifact (14-day retention).
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [c3a6c53] - 2026-12-31 13:06:00 IST
 
 - **Progression**: `a4b1f54` --> `2c40125` --> `c3a6c53`
