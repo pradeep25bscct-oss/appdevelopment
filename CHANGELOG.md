@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ecc0a96] - 2026-12-31 12:39:00 IST
+
+- **Progression**: `1f59c99` --> `cb2f288` --> `ecc0a96`
+- **Old Commit Hash**: `1f59c99`
+- **New Commit Hash**: `ecc0a96`
+- **Timestamp (IST)**: `2026-12-31 12:39:00 IST`
+- **Commit Message**: `chore(data): remove all pre-filled demo user data and start checklists clean`
+
+### Progression Summary
+Removed all fake/demo user records (`Ananya Sharma`, `Dr. Meera Nair`, sample phone numbers, fake vitals, fake lab results, and pre-checked items) from `DefaultAntenatalData`.
+Kept clean WHO-aligned visit, test, supplement, and hospital bag checklist templates starting empty/unchecked, with reminders and vitals starting blank.
+Updated Guest fallback name to `Guest Mom`, greeting fallback to `Mama`, and renamed Reset button to `Reset checklist progress`.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [1f59c99] - 2026-12-31 12:37:30 IST
 
 - **Progression**: `f6138f8` --> `004137f` --> `1f59c99`
