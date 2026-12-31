@@ -174,7 +174,7 @@ class AuthService {
     const guest = AuthUser(
       id: 'guest_local',
       email: 'guest@antenatalvault.local',
-      fullName: 'Ananya Sharma',
+      fullName: 'Guest Mom',
       isGuest: true,
     );
     final prefs = await _instance();

@@ -22,7 +22,8 @@ class HomeScreen extends StatelessWidget {
     final nextVisit = controller.nextVisit;
     final nextTest = controller.nextTest;
     final overdue = controller.totalOverdueCount;
-    final firstName = controller.profile.motherName.trim().split(' ').first;
+    final rawName = controller.profile.motherName.trim();
+    final firstName = rawName.isEmpty ? 'Mama' : rawName.split(' ').first;
 
     return SafeArea(
       bottom: false,

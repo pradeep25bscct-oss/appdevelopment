@@ -1,15 +1,13 @@
 import '../models/antenatal_models.dart';
 import 'pregnancy_calculator.dart';
 
-/// WHO & maternal-health-aligned default antenatal schedule, tests, and guides.
+/// WHO & maternal-health-aligned antenatal checklist templates.
+/// Contains zero pre-filled demo/fake user records — every item starts clean.
 abstract final class DefaultAntenatalData {
   static PregnancyProfile defaultProfile() {
-    // Default sample: 18 weeks pregnant so all states (completed, due, upcoming) show nicely.
-    final sampleLmp =
-        PregnancyCalculator.dateOnly(DateTime.now()).subtract(const Duration(days: 128));
     return PregnancyProfile(
-      motherName: 'Expectant Mom',
-      lmpDate: sampleLmp,
+      motherName: '',
+      lmpDate: PregnancyCalculator.dateOnly(DateTime.now()),
       accountEmail: '',
       motherPhone: '',
       husbandName: '',
@@ -31,8 +29,6 @@ abstract final class DefaultAntenatalData {
           trimester: 1,
           purpose:
               'Establish baseline weight, blood pressure, EDD calculation, folic acid advice, and order initial blood/urine panel.',
-          isCompleted: true,
-          notes: 'BP 116/74, started folic acid 5mg.',
         ),
         AntenatalVisit(
           id: 'v2',
@@ -42,8 +38,6 @@ abstract final class DefaultAntenatalData {
           trimester: 1,
           purpose:
               'Review NT scan, dual marker results, thyroid function, and discuss morning sickness or nutrition.',
-          isCompleted: true,
-          notes: 'NT scan normal, heartbeat steady.',
         ),
         AntenatalVisit(
           id: 'v3',
@@ -53,7 +47,6 @@ abstract final class DefaultAntenatalData {
           trimester: 2,
           purpose:
               'Check weight gain, blood pressure, start iron & calcium supplements, and confirm first Td/TT vaccine dose.',
-          isCompleted: false,
         ),
         AntenatalVisit(
           id: 'v4',
@@ -128,8 +121,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 8,
           trimester: 1,
           description: 'Screens for anemia, platelet levels, and Rh compatibility.',
-          isCompleted: true,
-          resultNote: 'Hb 12.1 g/dL, O Positive',
         ),
         AntenatalTest(
           id: 't2',
@@ -138,8 +129,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 8,
           trimester: 1,
           description: 'Essential maternal infection screening to protect baby.',
-          isCompleted: true,
-          resultNote: 'All non-reactive',
         ),
         AntenatalTest(
           id: 't3',
@@ -148,8 +137,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 9,
           trimester: 1,
           description: 'Ensures healthy thyroid levels for baby brain development.',
-          isCompleted: true,
-          resultNote: 'TSH 1.9 mIU/L (Normal)',
         ),
         AntenatalTest(
           id: 't4',
@@ -158,8 +145,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 10,
           trimester: 1,
           description: 'Detects asymptomatic urinary infections, sugar, or protein.',
-          isCompleted: true,
-          resultNote: 'Clear',
         ),
         AntenatalTest(
           id: 't5',
@@ -168,8 +153,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 12,
           trimester: 1,
           description: 'Ultrasound between 11–13+6 weeks for early chromosomal screening.',
-          isCompleted: true,
-          resultNote: 'NT 1.3 mm (Low risk)',
         ),
         AntenatalTest(
           id: 't6',
@@ -178,7 +161,6 @@ abstract final class DefaultAntenatalData {
           weekDue: 12,
           trimester: 1,
           description: 'Paired with NT scan to evaluate trisomy risk accurately.',
-          isCompleted: false,
         ),
         AntenatalTest(
           id: 't7',
@@ -231,70 +213,9 @@ abstract final class DefaultAntenatalData {
         ),
       ];
 
-  static List<VaultReminder> defaultReminders(DateTime lmp) => [
-        VaultReminder(
-          id: 'r1',
-          title: 'Daily Iron & Folic Acid',
-          body: 'Take after lunch with vitamin C (lemon/orange) for better absorption.',
-          dueDate: PregnancyCalculator.dateOnly(DateTime.now()),
-          timeLabel: '01:30 PM',
-          category: 'Medicine',
-        ),
-        VaultReminder(
-          id: 'r2',
-          title: 'Dual Marker Blood Test Pending',
-          body: 'Check with your clinic to confirm or close this first-trimester test.',
-          dueDate: PregnancyCalculator.dateOnly(DateTime.now()).add(const Duration(days: 1)),
-          timeLabel: '09:00 AM',
-          category: 'Test',
-        ),
-        VaultReminder(
-          id: 'r3',
-          title: 'Anomaly Scan Booking (Week 20)',
-          body: 'Reserve your TIFFA ultrasound slot 1–2 weeks in advance.',
-          dueDate: PregnancyCalculator.dueDateForWeek(lmp, 19),
-          timeLabel: '10:30 AM',
-          category: 'Visit',
-        ),
-        VaultReminder(
-          id: 'r4',
-          title: 'Evening Walk & Hydration',
-          body: '20 minutes gentle walk + 2.5L water goal today.',
-          dueDate: PregnancyCalculator.dateOnly(DateTime.now()),
-          timeLabel: '05:30 PM',
-          category: 'Custom',
-        ),
-      ];
+  static List<VaultReminder> defaultReminders(DateTime lmp) => const [];
 
-  static List<VitalLog> defaultVitals(DateTime lmp) => [
-        VitalLog(
-          id: 'vt1',
-          date: PregnancyCalculator.dueDateForWeek(lmp, 8),
-          weekNumber: 8,
-          weightKg: 58.2,
-          systolicBp: 116,
-          diastolicBp: 74,
-          note: 'First booking checkup',
-        ),
-        VitalLog(
-          id: 'vt2',
-          date: PregnancyCalculator.dueDateForWeek(lmp, 12),
-          weekNumber: 12,
-          weightKg: 59.0,
-          systolicBp: 118,
-          diastolicBp: 76,
-          note: 'Feeling less nauseous',
-        ),
-        VitalLog(
-          id: 'vt3',
-          date: PregnancyCalculator.dueDateForWeek(lmp, 16),
-          weekNumber: 16,
-          weightKg: 60.4,
-          systolicBp: 115,
-          diastolicBp: 74,
-          note: 'Good energy levels',
-        ),
-      ];
+  static List<VitalLog> defaultVitals(DateTime lmp) => const [];
 
   static const List<DangerSign> dangerSigns = [
     DangerSign(
@@ -335,28 +256,24 @@ abstract final class DefaultAntenatalData {
           name: 'Folic Acid',
           dosage: '400–500 mcg',
           timeSlot: 'Morning',
-          takenToday: true,
         ),
         SupplementItem(
           id: 's2',
           name: 'Iron (Ferrous Sulfate)',
           dosage: '1 tablet after lunch',
           timeSlot: 'Afternoon',
-          takenToday: false,
         ),
         SupplementItem(
           id: 's3',
           name: 'Calcium + Vitamin D3',
           dosage: '500 mg (gap 2h from iron)',
           timeSlot: 'Evening',
-          takenToday: false,
         ),
         SupplementItem(
           id: 's4',
           name: 'Omega-3 / DHA',
           dosage: '200 mg capsule',
           timeSlot: 'Night',
-          takenToday: false,
         ),
       ];
 
@@ -365,7 +282,6 @@ abstract final class DefaultAntenatalData {
           id: 'b1',
           title: 'ANC Records, Scan Reports & Blood Group Card',
           category: 'Documents',
-          isPacked: true,
         ),
         BagItem(
           id: 'b2',

@@ -393,7 +393,11 @@ class VaultScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _InfoRow(Icons.person_outline_rounded, 'Mother', profile.motherName),
+                _InfoRow(
+                  Icons.person_outline_rounded,
+                  'Mother',
+                  profile.motherName.isEmpty ? 'Tap Edit to add' : profile.motherName,
+                ),
                 const SizedBox(height: 8),
                 _InfoRow(
                   Icons.phone_outlined,
@@ -619,9 +623,9 @@ class VaultScreen extends StatelessWidget {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('Reset sample data?'),
+                    title: const Text('Reset checklist progress?'),
                     content: const Text(
-                      'This restores the default AntenatalVault sample schedule, tests, and reminders.',
+                      'This clears your saved entries and resets the standard antenatal visit, test, supplement, and hospital bag checklists.',
                     ),
                     actions: [
                       TextButton(
@@ -641,7 +645,7 @@ class VaultScreen extends StatelessWidget {
               },
               style: TextButton.styleFrom(foregroundColor: AppColors.textMuted),
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-              label: const Text('Reset sample data'),
+              label: const Text('Reset checklist progress'),
             ),
           ),
         ],
