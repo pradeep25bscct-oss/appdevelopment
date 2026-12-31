@@ -1,49 +1,105 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'providers/vault_controller.dart';
+import 'screens/home_screen.dart';
+import 'screens/reminders_screen.dart';
+import 'screens/tests_screen.dart';
+import 'screens/vault_screen.dart';
+import 'screens/visits_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/glass_widgets.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class AntenatalVaultApp extends StatefulWidget {
+  const AntenatalVaultApp({super.key, this.controller});
+
+  final VaultController? controller;
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<AntenatalVaultApp> createState() => _AntenatalVaultAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _AntenatalVaultAppState extends State<AntenatalVaultApp> {
+  late final VaultController _controller;
+  late final bool _ownsController;
   int _selectedIndex = 0;
 
   @override
-  Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
-    ];
+  void initState() {
+    super.initState();
+    _ownsController = widget.controller == null;
+    _controller = widget.controller ?? VaultController();
+    if (_ownsController) {
+      _controller.load();
+    }
+  }
 
+  @override
+  void dispose() {
+    if (_ownsController) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void _navigate(int index) {
+    setState(() => _selectedIndex = index.clamp(0, 4));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'AntenatalVault',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-          ],
-        ),
+      theme: AppTheme.theme,
+      home: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          final screens = <Widget>[
+            HomeScreen(controller: _controller, onNavigate: _navigate),
+            VisitsScreen(controller: _controller),
+            TestsScreen(controller: _controller),
+            RemindersScreen(controller: _controller),
+            VaultScreen(controller: _controller),
+          ];
+
+          return GlassBackground(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              extendBody: true,
+              body: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 280),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) {
+                  final slide = Tween<Offset>(
+                    begin: const Offset(0, 0.03),
+                    end: Offset.zero,
+                  ).animate(animation);
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(position: slide, child: child),
+                  );
+                },
+                child: _controller.isLoaded || widget.controller != null
+                    ? KeyedSubtree(
+                        key: ValueKey<int>(_selectedIndex),
+                        child: screens[_selectedIndex],
+                      )
+                    : const KeyedSubtree(
+                        key: ValueKey<String>('loading'),
+                        child: GlassLoadingView(),
+                      ),
+              ),
+              bottomNavigationBar: _controller.isLoaded || widget.controller != null
+                  ? GlassBottomBar(
+                      selectedIndex: _selectedIndex,
+                      onSelected: _navigate,
+                      overdueBadge: _controller.totalOverdueCount,
+                    )
+                  : null,
+            ),
+          );
+        },
       ),
     );
   }

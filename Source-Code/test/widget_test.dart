@@ -1,13 +1,43 @@
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:rainwater_calculator/app.dart';
+import 'package:rainwater_calculator/core/pregnancy_calculator.dart';
+import 'package:rainwater_calculator/providers/vault_controller.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  test('PregnancyCalculator computes EDD and trimesters accurately', () {
+    final lmp = DateTime(2026, 1, 1);
+    final edd = PregnancyCalculator.estimatedDueDate(lmp);
+    expect(edd, DateTime(2026, 10, 8));
+    expect(PregnancyCalculator.trimesterForWeek(8), 1);
+    expect(PregnancyCalculator.trimesterForWeek(20), 2);
+    expect(PregnancyCalculator.trimesterForWeek(34), 3);
+    expect(
+      PregnancyCalculator.statusForDueWeek(
+        isCompleted: false,
+        dueWeek: 12,
+        currentWeek: 18,
+      ),
+      ScheduleStatus.overdue,
+    );
+  });
+
+  testWidgets('AntenatalVault shell renders all five glass nav tabs', (tester) async {
+    final controller = VaultController();
+    await tester.pumpWidget(AntenatalVaultApp(controller: controller));
+    expect(find.text('AntenatalVault'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Visits'), findsOneWidget);
+    expect(find.text('Tests'), findsOneWidget);
+    expect(find.text('Alerts'), findsOneWidget);
+    expect(find.text('Vault'), findsOneWidget);
+  });
+
+  test('Appointment summary export includes key health metrics', () {
+    final controller = VaultController();
+    final summary = controller.buildAppointmentSummaryText();
+    expect(summary, contains('ANTENATALVAULT'));
+    expect(summary, contains('DAILY SUPPLEMENTS'));
+    expect(controller.supplements.isNotEmpty, true);
+    expect(controller.bagItems.isNotEmpty, true);
   });
 }
