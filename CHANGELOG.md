@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8541011] - 2026-12-31 13:16:30 IST
+
+- **Progression**: `a8e76b5` --> `7b0230a` --> `8541011`
+- **Old Commit Hash**: `a8e76b5`
+- **New Commit Hash**: `8541011`
+- **Timestamp (IST)**: `2026-12-31 13:16:30 IST`
+- **Commit Message**: `fix(test): use tall viewport for OnboardingScreen test in CI`
+
+### Progression Summary
+Fixed the sole failing test in GitHub Actions (`Onboarding form asks for family & doctor details after sign up`).
+Set a tall test viewport (`1080×2600`) and pumped staggered `GlassReveal` animations so all 4 onboarding sections render cleanly without flaky scrolling.
+Triggers a fresh GitHub Actions cloud build to produce the downloadable `AntenatalVault-1.0.0-apk` artifact.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [a8e76b5] - 2026-12-31 13:08:00 IST
 
 - **Progression**: `c3a6c53` --> `ed1a8d8` --> `a8e76b5`
