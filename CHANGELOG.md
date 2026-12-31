@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a093c27] - 2026-12-31 12:15:30 IST
+
+- **Progression**: `51988bf` --> `6db5311` --> `a093c27`
+- **Old Commit Hash**: `51988bf`
+- **New Commit Hash**: `a093c27`
+- **Timestamp (IST)**: `2026-12-31 12:15:30 IST`
+- **Commit Message**: `feat(supabase): connect antenatalvault project, schema/RLS, and Auth`
+
+### Progression Summary
+Created the new Supabase project `antenatalvault` (`tyfemhnhvsvfjoeyaowh`) in `ap-south-1` (Mumbai).
+Applied migration `create_antenatalvault_schema` creating 8 tables with strict per-user RLS policies and zero security advisor lints.
+Added `supabase_flutter` to `pubspec.yaml`, created `lib/core/supabase_config.dart` (URL + publishable key only), and initialized Supabase in `main.dart`.
+Switched `AuthService` to real Supabase Sign Up / Sign In / Sign Out while keeping offline Guest mode intact.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [51988bf] - 2026-12-31 12:10:00 IST
 
 - **Progression**: `04164ee` --> `eadc391` --> `51988bf`
