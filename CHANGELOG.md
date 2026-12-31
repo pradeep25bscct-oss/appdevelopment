@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d28d048] - 2026-12-31 12:32:00 IST
+
+- **Progression**: `a7875e2` --> `3677111` --> `d28d048`
+- **Old Commit Hash**: `a7875e2`
+- **New Commit Hash**: `d28d048`
+- **Timestamp (IST)**: `2026-12-31 12:32:00 IST`
+- **Commit Message**: `feat(account): add Log Out confirmation and Delete Account after birth`
+
+### Progression Summary
+Added `clearAllLocalData()` in `VaultStorage` and `deleteAllUserData()` in `VaultController` to delete a user's records across local storage and all 8 Supabase tables.
+Added confirmation dialogs for both **Log Out** and **Delete Account & Data** inside `VaultScreen` for privacy after baby birth.
+Wired `_handleDeleteAccount()` in `app.dart` to purge user data, sign out cleanly, and return to the Sign In / Sign Up screen.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [a7875e2] - 2026-12-31 12:26:00 IST
 
 - **Progression**: `a093c27` --> `3870a22` --> `a7875e2`
