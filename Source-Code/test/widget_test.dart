@@ -43,6 +43,11 @@ void main() {
 
   testWidgets('Onboarding form asks for family & doctor details after sign up',
       (tester) async {
+    tester.view.physicalSize = const Size(1080, 2600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.theme,
@@ -55,15 +60,12 @@ void main() {
         ),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('Personalize Your Vault'), findsOneWidget);
     expect(find.text('Mother Details'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Doctor & Clinic'),
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
+    expect(find.text('Baby Details'), findsOneWidget);
+    expect(find.text('Husband / Partner & Emergency'), findsOneWidget);
     expect(find.text('Doctor & Clinic'), findsOneWidget);
   });
 
