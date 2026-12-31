@@ -8,6 +8,8 @@ abstract final class DefaultAntenatalData {
     return PregnancyProfile(
       motherName: '',
       lmpDate: PregnancyCalculator.dateOnly(DateTime.now()),
+      babyNickname: '',
+      babyCount: 'Single',
       accountEmail: '',
       motherPhone: '',
       husbandName: '',

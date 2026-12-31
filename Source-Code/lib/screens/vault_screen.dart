@@ -400,6 +400,14 @@ class VaultScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 _InfoRow(
+                  Icons.child_care_rounded,
+                  'Baby',
+                  profile.babyNickname.isEmpty
+                      ? '${profile.babyCount} (Tap Edit to name)'
+                      : '${profile.babyNickname} · ${profile.babyCount}',
+                ),
+                const SizedBox(height: 8),
+                _InfoRow(
                   Icons.phone_outlined,
                   'Mother Phone',
                   profile.motherPhone.isEmpty ? 'Tap Edit to add' : profile.motherPhone,
@@ -983,6 +991,10 @@ class VaultScreen extends StatelessWidget {
   Future<void> _showEditProfileSheet(BuildContext context) async {
     final p = controller.profile;
     final nameCtrl = TextEditingController(text: p.motherName);
+    final babyNameCtrl = TextEditingController(text: p.babyNickname);
+    String babyCount = const ['Single', 'Twins', 'Triplets'].contains(p.babyCount)
+        ? p.babyCount
+        : 'Single';
     final emailCtrl = TextEditingController(
       text: p.accountEmail.isEmpty ? (userEmail ?? '') : p.accountEmail,
     );
@@ -1015,6 +1027,25 @@ class VaultScreen extends StatelessWidget {
                 TextField(
                   controller: nameCtrl,
                   decoration: const InputDecoration(labelText: 'Mother Name'),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: babyNameCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Baby Nickname / Name (Optional)',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  initialValue: babyCount,
+                  dropdownColor: const Color(0xFF3A4A60),
+                  decoration: const InputDecoration(labelText: 'Expecting'),
+                  items: const ['Single', 'Twins', 'Triplets']
+                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) babyCount = v;
+                  },
                 ),
                 const SizedBox(height: 10),
                 TextField(
@@ -1070,6 +1101,8 @@ class VaultScreen extends StatelessWidget {
                           motherName: nameCtrl.text.trim().isEmpty
                               ? p.motherName
                               : nameCtrl.text.trim(),
+                          babyNickname: babyNameCtrl.text.trim(),
+                          babyCount: babyCount,
                           accountEmail: emailCtrl.text.trim(),
                           motherPhone: motherPhoneCtrl.text.trim(),
                           husbandName: husbandNameCtrl.text.trim(),

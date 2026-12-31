@@ -141,6 +141,8 @@ class VaultController extends ChangeNotifier {
         'user_id': uid,
         'mother_name': profile.motherName,
         'lmp_date': lmpIso,
+        'baby_nickname': profile.babyNickname,
+        'baby_count': profile.babyCount,
         'account_email': profile.accountEmail,
         'mother_phone': profile.motherPhone,
         'husband_name': profile.husbandName,
@@ -170,6 +172,8 @@ class VaultController extends ChangeNotifier {
         motherName: (row['mother_name'] as String?) ?? _profile.motherName,
         lmpDate: DateTime.tryParse((row['lmp_date'] as String?) ?? '') ??
             _profile.lmpDate,
+        babyNickname: (row['baby_nickname'] as String?) ?? _profile.babyNickname,
+        babyCount: (row['baby_count'] as String?) ?? _profile.babyCount,
         accountEmail: (row['account_email'] as String?) ?? _profile.accountEmail,
         motherPhone: (row['mother_phone'] as String?) ?? _profile.motherPhone,
         husbandName: (row['husband_name'] as String?) ?? _profile.husbandName,

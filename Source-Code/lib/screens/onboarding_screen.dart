@@ -36,6 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   ];
 
   late final TextEditingController _nameCtrl;
+  late final TextEditingController _babyNameCtrl;
   late final TextEditingController _emailCtrl;
   late final TextEditingController _motherPhoneCtrl;
   late final TextEditingController _husbandNameCtrl;
@@ -45,6 +46,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   late final TextEditingController _emergencyCtrl;
 
   late String _bloodGroup;
+  late String _babyCount;
   late DateTime _lmpDate;
   String? _error;
 
@@ -55,6 +57,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _nameCtrl = TextEditingController(
       text: p.motherName == 'Expectant Mom' ? '' : p.motherName,
     );
+    _babyNameCtrl = TextEditingController(text: p.babyNickname);
     _emailCtrl = TextEditingController(text: p.accountEmail);
     _motherPhoneCtrl = TextEditingController(text: p.motherPhone);
     _husbandNameCtrl = TextEditingController(text: p.husbandName);
@@ -63,12 +66,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _clinicCtrl = TextEditingController(text: p.clinicName);
     _emergencyCtrl = TextEditingController(text: p.emergencyContact);
     _bloodGroup = _bloodGroups.contains(p.bloodGroup) ? p.bloodGroup : 'O+';
+    _babyCount = const ['Single', 'Twins', 'Triplets'].contains(p.babyCount)
+        ? p.babyCount
+        : 'Single';
     _lmpDate = p.lmpDate;
   }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
+    _babyNameCtrl.dispose();
     _emailCtrl.dispose();
     _motherPhoneCtrl.dispose();
     _husbandNameCtrl.dispose();
@@ -94,6 +101,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       widget.initialProfile.copyWith(
         motherName: name,
         lmpDate: PregnancyCalculator.dateOnly(_lmpDate),
+        babyNickname: _babyNameCtrl.text.trim(),
+        babyCount: _babyCount,
         accountEmail: _emailCtrl.text.trim(),
         motherPhone: _motherPhoneCtrl.text.trim(),
         husbandName: _husbandNameCtrl.text.trim(),
@@ -261,7 +270,56 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Section 2: Husband / Partner & Emergency
+          // Section 2: Your Little One (Baby Details)
+          GlassReveal(
+            delayMs: 90,
+            child: GlassCard(
+              borderRadius: 24,
+              padding: const EdgeInsets.all(16),
+              tint: AppColors.lavender.withValues(alpha: 0.14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Baby Details',
+                    style: TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.lavender,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _babyNameCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: const InputDecoration(
+                      labelText: 'Baby Nickname / Name (Optional)',
+                      hintText: 'e.g., Little Star, Cookie',
+                      prefixIcon: Icon(Icons.child_care_rounded, size: 19),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  DropdownButtonFormField<String>(
+                    initialValue: _babyCount,
+                    dropdownColor: const Color(0xFF3A4A60),
+                    decoration: const InputDecoration(
+                      labelText: 'Expecting',
+                      prefixIcon: Icon(Icons.favorite_outline_rounded, size: 19),
+                    ),
+                    items: const ['Single', 'Twins', 'Triplets']
+                        .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) setState(() => _babyCount = v);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Section 3: Husband / Partner & Emergency
           GlassReveal(
             delayMs: 110,
             child: GlassCard(

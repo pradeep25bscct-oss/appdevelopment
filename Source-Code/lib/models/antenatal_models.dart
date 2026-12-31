@@ -4,6 +4,8 @@ class PregnancyProfile {
   const PregnancyProfile({
     required this.motherName,
     required this.lmpDate,
+    this.babyNickname = '',
+    this.babyCount = 'Single',
     this.accountEmail = '',
     this.motherPhone = '',
     this.husbandName = '',
@@ -17,6 +19,8 @@ class PregnancyProfile {
 
   final String motherName;
   final DateTime lmpDate;
+  final String babyNickname;
+  final String babyCount; // Single, Twins, Triplets
   final String accountEmail;
   final String motherPhone;
   final String husbandName;
@@ -30,6 +34,8 @@ class PregnancyProfile {
   PregnancyProfile copyWith({
     String? motherName,
     DateTime? lmpDate,
+    String? babyNickname,
+    String? babyCount,
     String? accountEmail,
     String? motherPhone,
     String? husbandName,
@@ -43,6 +49,8 @@ class PregnancyProfile {
     return PregnancyProfile(
       motherName: motherName ?? this.motherName,
       lmpDate: lmpDate ?? this.lmpDate,
+      babyNickname: babyNickname ?? this.babyNickname,
+      babyCount: babyCount ?? this.babyCount,
       accountEmail: accountEmail ?? this.accountEmail,
       motherPhone: motherPhone ?? this.motherPhone,
       husbandName: husbandName ?? this.husbandName,
@@ -58,6 +66,8 @@ class PregnancyProfile {
   Map<String, dynamic> toJson() => {
         'motherName': motherName,
         'lmpDate': lmpDate.toIso8601String(),
+        'babyNickname': babyNickname,
+        'babyCount': babyCount,
         'accountEmail': accountEmail,
         'motherPhone': motherPhone,
         'husbandName': husbandName,
@@ -74,6 +84,8 @@ class PregnancyProfile {
       motherName: (json['motherName'] as String?) ?? 'Expectant Mom',
       lmpDate: DateTime.tryParse((json['lmpDate'] as String?) ?? '') ??
           DateTime.now().subtract(const Duration(days: 126)),
+      babyNickname: (json['babyNickname'] as String?) ?? '',
+      babyCount: (json['babyCount'] as String?) ?? 'Single',
       accountEmail: (json['accountEmail'] as String?) ?? '',
       motherPhone: (json['motherPhone'] as String?) ?? '',
       husbandName: (json['husbandName'] as String?) ?? '',
