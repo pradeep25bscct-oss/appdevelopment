@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b75dc37] - 2026-12-31 13:01:30 IST
+
+- **Progression**: `1049b77` --> `cb7c6c2` --> `b75dc37`
+- **Old Commit Hash**: `1049b77`
+- **New Commit Hash**: `b75dc37`
+- **Timestamp (IST)**: `2026-12-31 13:01:30 IST`
+- **Commit Message**: `feat(home): add baby details form and growing baby glass illustration on Home`
+
+### Progression Summary
+Added `baby_nickname` and `baby_count` columns to Supabase `public.pregnancy_profiles` via migration `add_baby_details_to_profiles`.
+Created `lib/widgets/baby_growth_widget.dart` (`BabyGrowthIllustration`), a soft pure-Flutter vector illustration of a growing sleeping baby inside a frosted-glass progress orb (supports Twins/Triplets too).
+Added **Baby Details** (`Baby Nickname / Name` and `Single / Twins / Triplets`) to `OnboardingScreen` and `VaultScreen` profile editing.
+Upgraded the `HomeScreen` hero card with the growing baby illustration on the left alongside week, trimester, baby name, days left, EDD, size comparison, and progress bar.
+
+### Keylogger Report
+A session log file exists at `setup/keylogger/Windows/logs/2026-12-31__11-12-49.log`.
+In line with repository privacy guidance, its contents were not read or committed.
+
+---
+
 ## [1049b77] - 2026-12-31 12:44:30 IST
 
 - **Progression**: `ecc0a96` --> `fc5b5c7` --> `1049b77`
