@@ -461,117 +461,140 @@ class GlassBottomBar extends StatelessWidget {
       _NavItem(Icons.favorite_outline_rounded, Icons.favorite_rounded, 'Vault'),
     ];
 
+    final catAlignX = -1.0 + ((selectedIndex + 0.5) * (2.0 / items.length));
+
     return SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(28),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: Container(
-              height: 66,
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0x423A4A60),
-                    Color(0x36283447),
-                  ],
-                ),
-                border: Border.all(color: AppColors.glassBorder, width: 1.15),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x360B101B),
-                    blurRadius: 26,
-                    offset: Offset(0, 12),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // Frosted glass taskbar pill
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                child: Container(
+                  height: 66,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0x423A4A60),
+                        Color(0x36283447),
+                      ],
+                    ),
+                    border: Border.all(color: AppColors.glassBorder, width: 1.15),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x360B101B),
+                        blurRadius: 26,
+                        offset: Offset(0, 12),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: Row(
-                children: List.generate(items.length, (index) {
-                  final item = items[index];
-                  final isSelected = index == selectedIndex;
-                  final showBadge = index == 3 && overdueBadge > 0;
+                  child: Row(
+                    children: List.generate(items.length, (index) {
+                      final item = items[index];
+                      final isSelected = index == selectedIndex;
+                      final showBadge = index == 3 && overdueBadge > 0;
 
-                  return Expanded(
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(22),
-                      onTap: () => onSelected(index),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: isSelected
-                              ? AppColors.rose.withValues(alpha: 0.24)
-                              : Colors.transparent,
-                          border: isSelected
-                              ? Border.all(
-                                  color: AppColors.rose.withValues(alpha: 0.55),
-                                  width: 0.9,
-                                )
-                              : null,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Stack(
-                              clipBehavior: Clip.none,
+                      return Expanded(
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(22),
+                          onTap: () => onSelected(index),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            margin: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: isSelected
+                                  ? AppColors.rose.withValues(alpha: 0.24)
+                                  : Colors.transparent,
+                              border: isSelected
+                                  ? Border.all(
+                                      color: AppColors.rose.withValues(alpha: 0.55),
+                                      width: 0.9,
+                                    )
+                                  : null,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(
-                                  isSelected ? item.activeIcon : item.icon,
-                                  size: 21,
-                                  color: isSelected
-                                      ? AppColors.rose
-                                      : AppColors.textMuted,
-                                ),
-                                if (showBadge)
-                                  Positioned(
-                                    right: -6,
-                                    top: -4,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(3),
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.coral,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Text(
-                                        overdueBadge > 9 ? '9+' : '$overdueBadge',
-                                        style: const TextStyle(
-                                          fontSize: 8.5,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
+                                Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Icon(
+                                      isSelected ? item.activeIcon : item.icon,
+                                      size: 21,
+                                      color: isSelected
+                                          ? AppColors.rose
+                                          : AppColors.textMuted,
+                                    ),
+                                    if (showBadge)
+                                      Positioned(
+                                        right: -6,
+                                        top: -4,
+                                        child: Container(
+                                          padding: const EdgeInsets.all(3),
+                                          decoration: const BoxDecoration(
+                                            color: AppColors.coral,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Text(
+                                            overdueBadge > 9 ? '9+' : '$overdueBadge',
+                                            style: const TextStyle(
+                                              fontSize: 8.5,
+                                              fontWeight: FontWeight.w800,
+                                              color: Colors.white,
+                                            ),
+                                          ),
                                         ),
                                       ),
-                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  item.label,
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight:
+                                        isSelected ? FontWeight.w800 : FontWeight.w600,
+                                    color: isSelected
+                                        ? AppColors.textPrimary
+                                        : AppColors.textMuted,
                                   ),
+                                ),
                               ],
                             ),
-                            const SizedBox(height: 2),
-                            Text(
-                              item.label,
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight:
-                                    isSelected ? FontWeight.w800 : FontWeight.w600,
-                                color: isSelected
-                                    ? AppColors.textPrimary
-                                    : AppColors.textMuted,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                }),
+                      );
+                    }),
+                  ),
+                ),
               ),
             ),
-          ),
+
+            // Mochi peeking from behind the taskbar with paws gripping over the rim
+            Positioned(
+              left: 6,
+              right: 6,
+              top: -31,
+              child: IgnorePointer(
+                child: AnimatedAlign(
+                  duration: const Duration(milliseconds: 340),
+                  curve: Curves.easeOutBack,
+                  alignment: Alignment(catAlignX, 1.0),
+                  child: const PeekingNavCat(width: 58, height: 38),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

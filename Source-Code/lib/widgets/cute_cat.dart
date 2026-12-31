@@ -481,3 +481,188 @@ class _CatComfortBannerState extends State<CatComfortBanner> {
     );
   }
 }
+
+/// Cute cartoon kitten peeking up from behind the bottom taskbar with its tiny
+/// paws resting over the top glass rim of the active navigation button.
+class PeekingNavCat extends StatefulWidget {
+  const PeekingNavCat({super.key, this.width = 58, this.height = 38});
+
+  final double width;
+  final double height;
+
+  @override
+  State<PeekingNavCat> createState() => _PeekingNavCatState();
+}
+
+class _PeekingNavCatState extends State<PeekingNavCat>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: AnimatedBuilder(
+          animation: _ctrl,
+          builder: (context, _) {
+            final t = _ctrl.value;
+            final peekBob = math.sin(t * 2 * math.pi) * 1.4;
+            final blink = t > 0.85 && t < 0.92;
+            return CustomPaint(
+              painter: _PeekingNavCatPainter(peekBob: peekBob, blink: blink),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _PeekingNavCatPainter extends CustomPainter {
+  _PeekingNavCatPainter({required this.peekBob, required this.blink});
+
+  final double peekBob;
+  final bool blink;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final fur = Paint()..color = const Color(0xFFFFF6F0);
+    final furEdge = Paint()
+      ..color = const Color(0xFFEBD2CA)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    final innerEar = Paint()..color = const Color(0xFFF4A9BC);
+    final blush = Paint()..color = const Color(0x99F39DB4);
+    final eyePaint = Paint()..color = const Color(0xFF332A38);
+    final shine = Paint()..color = Colors.white;
+    final line = Paint()
+      ..color = const Color(0xFF493D4F)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+
+    canvas.save();
+    canvas.translate(0, peekBob);
+
+    // Pointed ears peeking above the bar
+    final leftEar = Path()
+      ..moveTo(w * 0.24, h * 0.48)
+      ..lineTo(w * 0.19, h * 0.08)
+      ..lineTo(w * 0.41, h * 0.30)
+      ..close();
+    final rightEar = Path()
+      ..moveTo(w * 0.76, h * 0.48)
+      ..lineTo(w * 0.81, h * 0.08)
+      ..lineTo(w * 0.59, h * 0.30)
+      ..close();
+    canvas.drawPath(leftEar, fur);
+    canvas.drawPath(rightEar, fur);
+    canvas.drawPath(leftEar, furEdge);
+    canvas.drawPath(rightEar, furEdge);
+
+    // Inner pink ears
+    final leftInner = Path()
+      ..moveTo(w * 0.26, h * 0.42)
+      ..lineTo(w * 0.24, h * 0.19)
+      ..lineTo(w * 0.37, h * 0.32)
+      ..close();
+    final rightInner = Path()
+      ..moveTo(w * 0.74, h * 0.42)
+      ..lineTo(w * 0.76, h * 0.19)
+      ..lineTo(w * 0.63, h * 0.32)
+      ..close();
+    canvas.drawPath(leftInner, innerEar);
+    canvas.drawPath(rightInner, innerEar);
+
+    // Half-peeking rounded head sitting behind the taskbar top edge
+    final headRect = Rect.fromCenter(
+      center: Offset(w * 0.50, h * 0.76),
+      width: w * 0.62,
+      height: h * 0.90,
+    );
+    canvas.drawOval(headRect, fur);
+    canvas.drawOval(headRect, furEdge);
+
+    // Rosy cheeks
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(w * 0.31, h * 0.68), width: 7.5, height: 4.5),
+      blush,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(w * 0.69, h * 0.68), width: 7.5, height: 4.5),
+      blush,
+    );
+
+    // Eyes (blinking or sparkling)
+    if (blink) {
+      final l = Path()
+        ..moveTo(w * 0.33, h * 0.58)
+        ..quadraticBezierTo(w * 0.38, h * 0.63, w * 0.43, h * 0.58);
+      final r = Path()
+        ..moveTo(w * 0.57, h * 0.58)
+        ..quadraticBezierTo(w * 0.62, h * 0.63, w * 0.67, h * 0.58);
+      canvas.drawPath(l, line);
+      canvas.drawPath(r, line);
+    } else {
+      canvas.drawCircle(Offset(w * 0.38, h * 0.58), 3.3, eyePaint);
+      canvas.drawCircle(Offset(w * 0.62, h * 0.58), 3.3, eyePaint);
+      canvas.drawCircle(Offset(w * 0.37, h * 0.565), 1.2, shine);
+      canvas.drawCircle(Offset(w * 0.61, h * 0.565), 1.2, shine);
+    }
+
+    // Tiny triangle nose
+    final nose = Path()
+      ..moveTo(w * 0.47, h * 0.65)
+      ..lineTo(w * 0.53, h * 0.65)
+      ..lineTo(w * 0.50, h * 0.70)
+      ..close();
+    canvas.drawPath(nose, innerEar);
+
+    canvas.restore();
+
+    // Cute tiny paws gripping over the top rim of the taskbar (fixed on edge)
+    final leftPaw = Rect.fromCenter(
+      center: Offset(w * 0.25, h * 0.90),
+      width: 13.5,
+      height: 9.5,
+    );
+    final rightPaw = Rect.fromCenter(
+      center: Offset(w * 0.75, h * 0.90),
+      width: 13.5,
+      height: 9.5,
+    );
+    canvas.drawOval(leftPaw, fur);
+    canvas.drawOval(rightPaw, fur);
+    canvas.drawOval(leftPaw, furEdge);
+    canvas.drawOval(rightPaw, furEdge);
+    // Tiny paw pads hint
+    canvas.drawCircle(Offset(w * 0.22, h * 0.91), 1.2, innerEar);
+    canvas.drawCircle(Offset(w * 0.28, h * 0.91), 1.2, innerEar);
+    canvas.drawCircle(Offset(w * 0.72, h * 0.91), 1.2, innerEar);
+    canvas.drawCircle(Offset(w * 0.78, h * 0.91), 1.2, innerEar);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PeekingNavCatPainter oldDelegate) {
+    return oldDelegate.peekBob != peekBob || oldDelegate.blink != blink;
+  }
+}
